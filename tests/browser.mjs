@@ -13,6 +13,12 @@ try {
   await page.goto(new URL('../index.html', import.meta.url).href);
   assert.equal(await page.locator('#raw').isVisible(), false);
   assert.equal(await page.locator('#phase option').count(), 24);
+  await page.click('#compare');
+  assert.match(await page.locator('#split').getAttribute('aria-valuetext'), /Patch Dark.*Original Lit/);
+  await page.locator('#split').press('ArrowRight');
+  assert.equal(await page.locator('#split').inputValue(), '51');
+  await page.locator('#split').press('Escape');
+  assert.equal(await page.locator('#divider').isHidden(), true);
   for (const mode of ['before', 'guard', 'fixed']) {
     await page.click('[data-mode="' + mode + '"]');
     assert.ok(await page.locator('#rows button').count());

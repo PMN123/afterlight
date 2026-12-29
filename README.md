@@ -1,5 +1,7 @@
 # Afterlight
 
+[Try the lamp comparison](https://pmn123.github.io/demo-lab/afterlight/). Choose **Compare lamp** to inspect the original and repaired light at the same position. Drag the divider or use the arrow keys to move it.
+
 A lighthouse blinks in a loop. Six frames lose their lamp track, and a cached result quietly returns the wrong frame. Compare three repair policies and inspect the request that led to each prediction.
 
 ## Try the saved experiment
